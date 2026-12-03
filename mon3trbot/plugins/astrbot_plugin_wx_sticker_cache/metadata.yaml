@@ -1,0 +1,8 @@
+name: astrbot_plugin_wx_sticker_cache
+display_name: 微信表情 / WeChat Stickers
+desc: 理解、缓存并以 GIF 发送表情 | Understand, cache, and send GIF stickers
+version: v1.0.1
+author: Computerization
+repo: https://github.com/Computerization/Mon3trBot
+support_platforms:
+  - aiocqhttp

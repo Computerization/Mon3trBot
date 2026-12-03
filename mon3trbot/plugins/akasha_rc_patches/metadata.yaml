@@ -1,0 +1,8 @@
+name: akasha_rc_patches
+display_name: Mon3trBot
+desc: 微信群聊、会话管理与历史补读 | WeChat group chat, conversation controls, and history sync
+version: v1.8.14
+author: Computerization
+repo: https://github.com/Computerization/Mon3trBot
+support_platforms:
+  - aiocqhttp

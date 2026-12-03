@@ -1,0 +1,4 @@
+# WeRC localhost read-only history client
+requests>=2.32,<3
+# Bilibili preview frame montage
+Pillow>=10,<13

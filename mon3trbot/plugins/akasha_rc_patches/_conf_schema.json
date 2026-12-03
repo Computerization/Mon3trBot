@@ -1,0 +1,10 @@
+{
+  "sync_connection_file":{"description":"WeRC 连接文件（本机绝对路径）","type":"string","default":"","hint":"可直接填 RCBridge 正在使用的 profile/config.json，或填 WeRC 导出的连接 JSON。留空使用本插件数据目录的 werc-readonly.json。插件只读取消息，不发送。"},
+  "sync_platform":{"description":"对应 WeRC 账号的 OneBot 平台 ID","type":"string","default":"wechat_bridge"},
+  "sync_source":{"description":"历史来源（每个账号/平台一次只使用一种，避免来源间重复）","type":"string","options":["native","recovered"],"default":"native","hint":"native：原生观测。recovered：微信本地来源已启用自动补读时可用，保留其消息时间。来源切换后需单独选择会话。"},
+  "group_reply_mode":{"description":"群聊自然回复","type":"string","options":["off","observe","on"],"default":"on","hint":"默认开启。仅处理通过访问检查的 WeRC 群。observe 只记录命中；off 关闭智能触发。不改变 @ 或随机插话。"},
+  "group_reply_sessions":{"description":"自然回复试用群","type":"list","default":[],"hint":"填写完整会话 ID，如 wechat_bridge:GroupMessage:123。留空为所有已授权的 WeRC 群，不会加入白名单。"},
+  "group_reply_aliases":{"description":"旧版附加称呼","type":"list","default":[],"hint":"仅在尚未设置专用唤醒名单时与 Mon3tr 合用。请优先使用插件页面「唤醒称呼」。"},
+  "group_reply_names":{"description":"群聊唤醒称呼列表","type":"list","default":[],"hint":"请在插件页面「唤醒称呼」编辑。此列表非空时替换默认称呼与旧版附加称呼。"},
+  "group_reply_classifier":{"description":"追问分类模型的提供商 ID（可选）","type":"string","default":"","hint":"留空只用规则。填写后只判定少量模糊追问，模型会收到最近一条机器人回复与当前候选文本。不会更换主回复模型。"}
+}

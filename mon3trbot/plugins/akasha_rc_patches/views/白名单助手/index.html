@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN" data-ef-variant="site">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Mon3trBot 控制台</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <div><div class="eyebrow">// MON3TRBOT</div><h1 id="heading">会话设置</h1></div>
+  </header>
+  <nav class="tabs" aria-label="管理功能">
+    <button id="sessionsTab" aria-pressed="true">白名单与主动插话</button>
+    <button id="adminTab" aria-pressed="false">管理员</button>
+    <button id="wakeTab" aria-pressed="false">唤醒称呼</button>
+  </nav>
+
+  <div id="rosterPanel">
+    <div class="panel-bar">
+      <b id="mode" class="tag">默认配置</b>
+      <button id="refresh">刷新名册</button>
+    </div>
+    <section class="roster" aria-label="会话名册">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="搜索名字或 ID" aria-label="搜索名字或 ID">
+        <select id="kind" aria-label="会话类型">
+          <option value="">全部类型</option><option value="FriendMessage">私聊</option>
+          <option value="official">公众号</option><option value="GroupMessage">群聊</option>
+        </select>
+      </div>
+      <div class="filter-bar">
+        <nav aria-label="名单筛选">
+          <button id="all" aria-pressed="true">全部会话</button>
+          <button id="listed" aria-pressed="false">已在白名单</button>
+        </nav>
+        <span id="summary" class="counter" aria-label="显示条目数 / 名册总数"></span>
+      </div>
+      <div id="list">
+        <div id="columns" class="session-grid" aria-hidden="true"><span>会话</span><span>白名单</span><span>主动插话</span></div>
+        <div id="rows"></div>
+      </div>
+    </section>
+    <footer>
+      <strong id="count">没有待保存的更改</strong>
+      <div class="actions"><button id="undo" disabled>撤销更改</button><button class="primary" id="save" disabled>保存更改</button></div>
+    </footer>
+    <div id="hint" class="feedback" role="status"></div>
+    <div id="status" class="feedback" role="status" aria-live="polite">正在读取名册…</div>
+    <details id="details" class="help">
+      <summary>使用说明</summary>
+      <div class="help-body">
+        <ul id="session-help">
+          <li><strong>白名单：</strong>决定哪些会话可访问机器人。更改后需要重启 Mon3trBot。</li>
+          <li><strong>主动插话：</strong>关闭不会影响被 @、指令或监听；允许插话仍受全局开关约束。</li>
+          <li><strong>智能触发：</strong>默认开启。WeRC 群通过白名单检查后即可使用，不用逐群设置。</li>
+        </ul>
+        <ul id="admin-help" hidden>
+          <li><strong>管理员：</strong>勾选授予，取消勾选撤销。重启 Mon3trBot 后生效。</li>
+          <li>按发送者 ID 匹配，不区分平台；不改变白名单或面板登录权限。</li>
+        </ul>
+        <ul id="notes" hidden></ul>
+      </div>
+    </details>
+  </div>
+
+  <div id="wakePanel" hidden>
+    <div class="panel-bar"><b id="wake-mode" class="tag">读取智能触发状态中…</b><button id="wake-reload" type="button" disabled>重新读取</button></div>
+    <form id="wake-editor" hidden>
+      <section class="wake-list" aria-labelledby="wake-title">
+        <div class="list-heading"><h2 id="wake-title">称呼列表</h2><span id="wake-total" class="counter"></span></div>
+        <ol id="wake-names"></ol>
+        <button type="button" id="wake-add">＋ 添加称呼</button>
+      </section>
+      <footer><div class="actions"><button type="button" id="wake-undo" disabled>撤销更改</button><button type="submit" id="wake-save" class="primary" disabled>保存称呼</button></div></footer>
+    </form>
+    <p id="wake-status" class="feedback" role="status" aria-live="polite"></p>
+    <details class="help">
+      <summary>使用说明</summary>
+      <ul class="help-body">
+        <li><strong>怎么用：</strong>开启后，可直接说「Mon3tr，你怎么看？」点名，不用输入 @。</li>
+        <li><strong>触发范围：</strong>默认适用于所有通过访问检查的 WeRC 群。观察或关闭模式可在插件配置中调整。</li>
+        <li><strong>编辑称呼：</strong>每项 2 至 24 个字符，至少保留一项；保存后无需重启。</li>
+      </ul>
+    </details>
+  </div>
+</main>
+<dialog id="review" aria-labelledby="reviewTitle">
+  <div class="eyebrow">// REVIEW</div><h2 id="reviewTitle">确认会话设置</h2>
+  <ul id="preview"></ul><p id="warning"></p>
+  <div class="actions"><button id="cancel">返回</button><button class="primary" id="commit">确认保存</button></div>
+</dialog>
+<script src="/api/plugin/page/bridge-sdk.js"></script>
+<script src="./wake-names.js"></script>
+<script src="./page.js"></script>
+</body>
+</html>
